@@ -12,9 +12,9 @@ committed, and code screens explain themselves.
    live plugin checkout instead, `export INKTERFACE_CORE=/path/to/inkterface/decky/py_modules`.)
 3. Scaffold: `python tools/new_screen.py my-screen` (add `--code` for a code screen). The folder
    name must equal the `id` in `screen.json`, and must not be a built-in id.
-4. Edit `screens/my-screen/`. Add a `sample-data.json` so the emulator and preview have data.
-5. Emulate: `python -m inkterface_core.screens.emulate screens/my-screen --out out.png`
-   (add `--allow-code` for a code screen).
+4. Edit `screens/my-screen/`. Add a `sample-data.json` so the preview has data.
+5. Preview it without touching the committed preview: `python tools/render_preview.py my-screen --out out` writes
+   `out/my-screen.png` (code screens render through the plugin's guarded runner, exactly as the plugin draws them).
 6. Render the committed preview: `python tools/render_preview.py my-screen`.
 7. Validate: `python tools/validate.py my-screen`.
 8. Open a PR and fill in the checklist.
@@ -49,7 +49,7 @@ These are enforced by the validator (see `tools/catalog_lib.py` for the exact co
 
 Every screen pull request gets a review from [Kiro Crew](https://kiro.dev) in a session that did not write the change
 (a comment starting `Kiro Crew review`). It runs the same checks as CI (`tools/validate.py`, the tests), renders the
-screen with the plugin's emulator and looks at the picture, and checks:
+screen with the plugin's renderer and looks at the picture, and checks:
 
 - the schema validates and `preview.png` is a fresh render;
 - no trademarked logos, real game titles or copyrighted art, and a made-up title in sample data instead;

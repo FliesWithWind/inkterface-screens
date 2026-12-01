@@ -9,8 +9,9 @@ The contributor side: #[[file:CONTRIBUTING.md]]. Security model: #[[file:SECURIT
 
 1. **Run what CI runs**, on the PR head: `python tools/check_vendor.py`, `python tools/validate.py --base origin/main`,
    `python -m pytest tests -q -p no:cacheprovider` (Python 3.14, Pillow 13.0.0). Quote the result lines.
-2. **Render it and look.** `python -m inkterface_core.screens.emulate screens/<id> --out out.png` (add `--allow-code` for a code
-   screen), open the PNG, and compare with the committed `preview.png`. Text must fit, nothing may be cut off, and sample data must make sense.
+2. **Render it and look.** `python tools/render_preview.py <id> --out out` writes `out/<id>.png` with the plugin's own renderer
+   (code screens run through its guarded `run_code`, so there is no `--allow-code` step; the vendored copy needs no setup). Open the PNG
+   and compare it with the committed `screens/<id>/preview.png`. Text must fit, nothing may be cut off, and sample data must make sense.
 3. **Read the whole diff**, including `README.md` and `sample-data.json`. The folder name equals the `id`; `version` is bumped when
    packaged files changed.
 4. **No trademarks or copyrighted art:** no logos, no real game titles, no franchise characters or fonts without a licence. Sample data
