@@ -44,3 +44,18 @@ A code screen (`screen.py`) runs on the user's machine. Keep it to what it needs
 These are enforced by the validator (see `tools/catalog_lib.py` for the exact constants): at most
 40 files per screen, folder <= 1 MiB, packaged zip <= 512 KiB, `screen.py` <= 64 KiB, `preview.png`
 <= 200 KiB and exactly 648x480, `README.md` present and <= 20 KiB.
+
+## Review: Kiro Crew, then the maintainer
+
+Every screen pull request gets a review from [Kiro Crew](https://kiro.dev) in a session that did not write the change
+(a comment starting `Kiro Crew review`). It runs the same checks as CI (`tools/validate.py`, the tests), renders the
+screen with the plugin's emulator and looks at the picture, and checks:
+
+- the schema validates and `preview.png` is a fresh render;
+- no trademarked logos, real game titles or copyrighted art, and a made-up title in sample data instead;
+- you have the right to share every font, image and data file in it (the screen is released under MIT);
+- code screens: `screen.py` is read line by line and the README's `## What the code does` is accurate.
+
+Kiro Crew does not merge on its own say-so. The maintainer has the final say and reads every `screen.py` (enforced by
+CODEOWNERS). Signing the catalog index (`INKTERFACE_CATALOG_KEY`) and publishing stay with the maintainer; reviewers never
+touch the key. The rules the reviewer follows: [`.kiro/steering/screen-review.md`](.kiro/steering/screen-review.md).
