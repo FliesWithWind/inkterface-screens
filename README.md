@@ -12,8 +12,8 @@ inkterface plugin. This repo is where screens are contributed and reviewed.
 
 A screen is a folder with a `screen.json` that describes what to draw on the 648x480 1-bit panel.
 The authoritative schema is the vendored validator (`vendor/inkterface_core/screens/schema.py`): it
-lists every widget type, field and limit, and `tools/validate.py` enforces it. The panel emulator
-(`python -m inkterface_core.screens.emulate`, see below) renders a screen exactly as the plugin does.
+lists every widget type, field and limit, and `tools/validate.py` enforces it. The preview renderer
+(`python tools/render_preview.py`, see below) renders a screen exactly as the plugin does.
 
 - **Declarative** screens are a `screen.json` (plus optional `assets/`). No code runs.
 - **Code** screens add one `screen.py` that draws the frame. These run on the user's machine in a
@@ -47,10 +47,10 @@ export INKTERFACE_CORE=/path/to/inkterface/decky/py_modules
 # 1. scaffold
 python tools/new_screen.py my-screen            # add --code for a code screen
 
-# 2. edit screens/my-screen/, then preview it with the panel emulator (no hardware)
-python -m inkterface_core.screens.emulate screens/my-screen --out out.png
+# 2. edit screens/my-screen/, then preview it with the plugin's renderer (no hardware), into out/my-screen.png
+python tools/render_preview.py my-screen --out out
 
-# 3. render the committed preview with the plugin's own renderer
+# 3. write the committed preview (screens/my-screen/preview.png)
 python tools/render_preview.py my-screen
 
 # 4. validate against the plugin validator and the catalog's rules

@@ -9,3 +9,6 @@ catalog.key
 __pycache__/
 *.pyc
 .pytest_cache/
+
+# Preview renders (python tools/render_preview.py <id> --out out)
+/out/
